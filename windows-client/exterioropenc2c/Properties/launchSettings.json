@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "exterioropenc2c": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

@@ -1,0 +1,156 @@
+﻿<Window x:Class="exterioropenc2c.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:exterioropenc2c"
+        mc:Ignorable="d"
+        Title="exterioropen2c" Height="525" Width="600" MinHeight="475" MinWidth="500">
+
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <local:KeysValueConverter x:Key="KeysValueConverter"/>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Expander Grid.Row="0" Margin="7.5,7.5,0,0" ExpandDirection="Down" IsExpanded="{Binding Path=IsBasicSettingsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+            <Grid Margin="23,7.5,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Host:" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="0" Grid.Column="0" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <Label Content="Port:" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="2" Grid.Column="0" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <CheckBox Content = "Send Wake Packets" Margin="4,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="4" Grid.Column="0" IsChecked="{Binding Path=SendWakePackets, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <Label Content="Port:" Margin="19,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="6" Grid.Column="0" IsEnabled="{Binding EditingWakeUpEnabled, Mode=OneWay}"/>
+                <Label Content="Max Wake Up Time (ms):" Margin="19,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="8" Grid.Column="0" IsEnabled="{Binding EditingWakeUpEnabled, Mode=OneWay}"/>
+
+                <Separator Grid.Row="1" Grid.Column = "0" Background="Transparent"/>
+                <Separator Grid.Row="1" Grid.Column = "1" Background="Transparent"/>
+
+                <Separator Grid.Row="3" Grid.Column = "0" Background="Transparent" Margin="0,8,0,8"/>
+                <Separator Grid.Row="3" Grid.Column = "1" Background="Transparent" Margin="0,8,0,8"/>
+
+                <Separator Grid.Row="5" Grid.Column = "0" Background="Transparent" Margin="0,2,0,2"/>
+                <Separator Grid.Row="5" Grid.Column = "1" Background="Transparent" Margin="0,2,0,2"/>
+
+                <Separator Grid.Row="7" Grid.Column = "0" Background="Transparent"/>
+                <Separator Grid.Row="7" Grid.Column = "1" Background="Transparent"/>
+
+                <TextBox Text="{Binding Path=Host, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="0" Grid.Column="1" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <TextBox Text="{Binding Path=Port, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="2" Grid.Column="1" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <TextBox Text="{Binding Path=WakeUpPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="6" Grid.Column="1" IsEnabled="{Binding EditingWakeUpEnabled, Mode=OneWay}"/>
+                <TextBox Text="{Binding Path=MaxWakeUpTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="8" Grid.Column="1" IsEnabled="{Binding EditingWakeUpEnabled, Mode=OneWay}"/>
+            </Grid>
+
+            <Expander.Header>
+                <TextBlock Text="Basic Settings" Margin="3.5,0,0,0" FontSize="15" FontWeight="SemiBold"/>
+            </Expander.Header>
+        </Expander>
+
+        <Expander Grid.Row="1" Margin="7.5,10,0,0" ExpandDirection="Down" IsExpanded="{Binding Path=IsAdvancedSettingsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+            <Grid Margin="23,7.5,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Label Content="Initial Window State:" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="0" Grid.Column="0"/>
+                <Label Content="Toggle Fullscreen Shortcut:" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="2" Grid.Column="0"/>
+
+                <Label Content="Send Timeout (ms):" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="4" Grid.Column="0" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <Label Content="Receive Timeout (ms):" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="6" Grid.Column="0" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+
+                <Label Content="# of Video Decoder Buffers:" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="8" Grid.Column="0" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <Label Content="# of Swap Chain Buffers:" Margin="0,0,10,0" VerticalContentAlignment="Center" FontSize="14" Grid.Row="10" Grid.Column="0" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                
+                <Separator Grid.Row="1" Grid.Column = "0" Background="Transparent"/>
+                <Separator Grid.Row="1" Grid.Column = "1" Background="Transparent"/>
+
+                <Separator Grid.Row="3" Grid.Column = "0" Background="Transparent" Margin="0,8,0,8"/>
+                <Separator Grid.Row="3" Grid.Column = "1" Background="Transparent" Margin="0,8,0,8"/>
+
+                <Separator Grid.Row="5" Grid.Column = "0" Background="Transparent"/>
+                <Separator Grid.Row="5" Grid.Column = "1" Background="Transparent"/>
+
+                <Separator Grid.Row="7" Grid.Column = "0" Background="Transparent"/>
+                <Separator Grid.Row="7" Grid.Column = "1" Background="Transparent"/>
+
+                <Separator Grid.Row="9" Grid.Column = "0" Background="Transparent"/>
+                <Separator Grid.Row="9" Grid.Column = "1" Background="Transparent"/>
+                
+                <ComboBox IsEditable="False" IsReadOnly="True" SelectedItem="{Binding Path=InitialWindowState, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{x:Static local:MainViewModel.InitialWindowStateChoices}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="0" Grid.Column="1"/>
+                <TextBox Text="{Binding Path=ToggleFullscreenShortcut, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource KeysValueConverter}}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="2" Grid.Column="1"/>
+                                
+                <TextBox Text="{Binding Path=SendTimeout, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="4" Grid.Column="1" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <TextBox Text="{Binding Path=ReceiveTimeout, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="6" Grid.Column="1" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+
+                <TextBox Text="{Binding Path=NumberVideoDecoderBuffers, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="8" Grid.Column="1" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+                <TextBox Text="{Binding Path=NumberSwapChainBuffers, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" FontSize="14" Grid.Row="10" Grid.Column="1" IsEnabled="{Binding IsntConnected, Mode=OneWay}"/>
+            </Grid>
+            
+            <Expander.Header>
+                <TextBlock Text="Advanced Settings" Margin="3.5,0,0,0" FontSize="15" FontWeight="SemiBold"/>
+            </Expander.Header>
+        </Expander>
+
+        <Grid Grid.Row="2" Background="#EFEFEF">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Separator Grid.Row="0" Grid.Column="0" Margin="0,0,0,0"></Separator>
+            <Separator Grid.Row="0" Grid.Column="1" Margin="0,0,0,0"></Separator>
+            <Separator Grid.Row="0" Grid.Column="2" Margin="0,0,0,0"></Separator>
+
+            <Button Grid.Row="1" Grid.Column="0" Width="80" Height="30" FontSize="14" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="7.5,0,0,0" Command="{Binding ToggleConnectCommand}" Content="{Binding Path = ToggleConnectButtonText, Mode=OneWay}"/>
+
+            <Button Grid.Row="1" Grid.Column="1" Width="110" Height="30" FontSize="14" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="7.5,0,0,0" Command="{Binding SaveSettingsCommand}">Save Settings</Button>
+
+            <Label Grid.Row="1" Grid.Column="2" Content="{Binding Path=Status, Mode=OneWay}" FontSize="14" HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+	<UseWindowsForms>true</UseWindowsForms>
+    <Platforms>x64</Platforms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Remove="App.xaml" />
+	<Page Include="App.xaml"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.Direct3D.Compilers" Version="2.17.1" />
+    <PackageReference Include="Silk.NET.Direct3D11" Version="2.17.1" />
+    <PackageReference Include="Silk.NET.Input" Version="2.17.1" />
+    <PackageReference Include="Silk.NET.Windowing" Version="2.17.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="copy /y &quot;$(ProjectDir)..\libopenc2c\$(Platform)\$(Configuration)\libopenc2c.dll&quot; &quot;$(ProjectDir)$(OutDir)libopenc2c.dll&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)..\libopenc2c\$(Platform)\$(Configuration)\libopenc2c.pdb&quot; &quot;$(ProjectDir)$(OutDir)libopenc2c.pdb&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)..\coreopenc2c\$(Platform)\$(Configuration)\coreopenc2c.dll&quot; &quot;$(ProjectDir)$(OutDir)coreopenc2c.dll&quot;&#xD;&#xA;copy /y &quot;$(ProjectDir)..\coreopenc2c\$(Platform)\$(Configuration)\coreopenc2c.pdb&quot; &quot;$(ProjectDir)$(OutDir)coreopenc2c.pdb&quot;" />
+  </Target>
+
+</Project>
